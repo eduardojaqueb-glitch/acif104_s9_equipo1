@@ -1,0 +1,12 @@
+{
+  "prueba": "abuso",
+  "rafaga_solicitudes": 100,
+  "codigos": {
+    "200": 21,
+    "429": 79
+  },
+  "rechazadas_429": 79,
+  "cuerpo_20KB": 413,
+  "valores_invalidos": 400,
+  "cumple_RNF4": true
+}

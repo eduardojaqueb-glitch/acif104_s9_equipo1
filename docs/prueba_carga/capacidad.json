@@ -1,0 +1,14 @@
+{
+  "prueba": "capacidad",
+  "usuarios_concurrentes": 20,
+  "solicitudes": 600,
+  "duracion_s": 10.42,
+  "rendimiento_sol_s": 57.6,
+  "errores": 0,
+  "pct_errores": 0.0,
+  "lat_media_ms": 337.7,
+  "lat_p50_ms": 295.9,
+  "lat_p95_ms": 737.9,
+  "lat_p99_ms": 906.9,
+  "cumple_RNF3": true
+}
