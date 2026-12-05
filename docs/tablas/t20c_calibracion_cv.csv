@@ -1,0 +1,4 @@
+Calibración,Brier media,Brier DE,ECE media,ECE DE
+Sin calibrar,0.2028,0.0036,0.0384,0.0106
+Platt (sigmoide),0.2022,0.004,0.0333,0.0043
+Isotónica,0.2029,0.0045,0.0377,0.0093

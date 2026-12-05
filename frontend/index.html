@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Héroe o villano? · Auditoría de estereotipos en personajes de DC</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#2f7fd8" stroke-width="3"></circle><path d="M17 2 A15 15 0 0 1 17 32 Z" fill="#e8892c"></path></svg>
+    <div><strong>¿Héroe o villano?</strong><span>Auditoría de estereotipos con aprendizaje automático</span></div>
+  </div>
+  <nav role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" data-tab="inicio">Inicio</button>
+    <button role="tab" aria-selected="false" data-tab="predictor">Predictor</button>
+    <button role="tab" aria-selected="false" data-tab="monitoreo">Monitoreo</button>
+    <button role="tab" aria-selected="false" data-tab="modelo">Sobre el modelo</button>
+  </nav>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="inicio" class="vista">
+    <div class="portada">
+      <div class="portada-texto">
+        <p class="etiqueta">Proyecto ACIF104 · Universidad Andrés Bello</p>
+        <h1>¿Se puede adivinar si un personaje es héroe o villano solo por sus rasgos?</h1>
+        <p class="lead">Esta herramienta usa un modelo entrenado con 5.727 personajes de DC Comics para estimar la probabilidad de que un personaje sea <b class="t-heroe">héroe</b> o <b class="t-villano">villano</b> a partir de rasgos como su identidad, sexo, color de ojos o número de apariciones. Lo importante no es la predicción en sí, sino <b>qué rasgos la empujan</b>: así se puede revisar si un catálogo de personajes repite estereotipos.</p>
+        <button class="btn" type="button" data-ir="predictor">Probar un personaje</button>
+      </div>
+      <div class="portada-tarjetas">
+        <div class="tarjeta"><span class="num">1</span><h3>Describe un personaje</h3><p>Elige sus atributos. Si no conoces alguno, déjalo como «No informado».</p></div>
+        <div class="tarjeta"><span class="num">2</span><h3>Mira la probabilidad</h3><p>La probabilidad está calibrada: un 70 % significa que unos 7 de cada 10 personajes así son héroes.</p></div>
+        <div class="tarjeta"><span class="num">3</span><h3>Entiende el porqué</h3><p>Las barras SHAP muestran qué rasgo empujó hacia héroe y cuál hacia villano.</p></div>
+      </div>
+    </div>
+    <div class="aviso"><b>Para interpretar con cuidado:</b> el modelo aprende asociaciones del catálogo (y de cómo está documentada la wiki), no causas. Un rasgo que empuja hacia «villano» indica un patrón del catálogo, no una regla de la narrativa.</div>
+  </section>
+
+  <!-- PREDICTOR -->
+  <section id="predictor" class="vista oculto">
+    <div class="fila">
+      <form id="form" class="panel form" novalidate>
+        <h2>Describe al personaje</h2>
+        <div class="ejemplos" role="group" aria-label="Ejemplos">
+          <span>Ejemplos:</span>
+          <button type="button" class="chip" data-ejemplo="heroe">Perfil típico de héroe</button>
+          <button type="button" class="chip" data-ejemplo="villano">Perfil típico de villano</button>
+          <button type="button" class="chip" data-ejemplo="rompe">Villana que rompe el patrón</button>
+        </div>
+        <div class="grid2" id="campos-cat"></div>
+        <div class="grid2">
+          <label>N.º de apariciones<input type="number" name="APPEARANCES" min="1" max="10000" placeholder="Ej.: 120"></label>
+          <label>Año de primera aparición<input type="number" name="YEAR" min="1935" max="2030" placeholder="Ej.: 1985"></label>
+        </div>
+        <button class="btn" type="submit">Predecir alineación</button>
+        <p id="error" class="alerta oculto" role="alert"></p>
+      </form>
+      <div class="res" aria-live="polite">
+        <div id="vacio" class="panel vacio">
+          <h2>Aquí aparecerá la predicción</h2>
+          <p class="suave">Completa el formulario o elige un ejemplo.</p>
+        </div>
+        <div id="resultado" class="oculto columna">
+          <div class="panel resumen">
+            <div class="dona" id="dona"><div><b id="pct">–</b><span>prob. héroe</span></div></div>
+            <div class="flex1">
+              <span id="zona" class="zona">–</span>
+              <h2 id="veredicto">–</h2>
+              <p class="suave" id="detalle"></p>
+            </div>
+          </div>
+          <div class="panel columna">
+            <h3>¿Qué pesó en la predicción?</h3>
+            <p class="frase" id="frase"></p>
+            <div id="barras" class="columna chico"></div>
+            <p class="suave leyenda"><span class="punto heroe"></span> empuja hacia héroe <span class="punto villano"></span> empuja hacia villano · <span id="metodo"></span></p>
+          </div>
+          <div class="panel fila-centro">
+            <span>¿Conoces la alineación real?</span>
+            <button class="btn2" type="button" data-real="Héroe">Era héroe</button>
+            <button class="btn2" type="button" data-real="Villano">Era villano</button>
+            <span id="gracias" class="suave"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONITOREO -->
+  <section id="monitoreo" class="vista oculto columna">
+    <div class="fila-centro entre"><h2>Monitoreo del modelo en uso</h2><button class="btn2" type="button" id="refrescar">Actualizar</button></div>
+    <div id="alertas"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="fila">
+      <div class="panel flex1"><h3>Predicciones por día</h3><div id="grafico-dias" class="grafico"></div></div>
+      <div class="panel flex1"><h3>Zonas de auditoría</h3><div id="grafico-zonas" class="grafico"></div></div>
+    </div>
+    <div class="fila">
+      <div class="panel flex1"><h3>Deriva de datos (% de faltantes)</h3>
+        <table><thead><tr><th>Variable</th><th>Entrenamiento</th><th>En uso</th></tr></thead><tbody id="deriva"></tbody></table></div>
+      <div class="panel flex2 tabla-scroll"><h3>Últimas predicciones</h3>
+        <table><thead><tr><th>Fecha (UTC)</th><th>Clase</th><th>Zona</th><th>Prob. héroe</th><th>Latencia</th></tr></thead><tbody id="ultimas"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- MODELO -->
+  <section id="modelo" class="vista oculto columna">
+    <h2>Sobre el modelo</h2>
+    <div class="kpis" id="metricas"></div>
+    <div class="panel columna">
+      <h3>Cómo se construyó</h3>
+      <p>Se compararon seis técnicas de <i>machine learning</i> y tres arquitecturas de <i>deep learning</i> con validación cruzada repetida (5 pliegues × 3 repeticiones) sobre el 70 % de los personajes, y se evaluó una sola vez en el 30 % restante. El modelo elegido se calibró para que sus probabilidades correspondan a frecuencias reales.</p>
+      <h3>Cómo leer el resultado</h3>
+      <ul>
+        <li><b>Héroe probable</b> y <b>Villano probable</b>: zonas donde el modelo acertó al menos 3 de cada 4 veces en el entrenamiento.</li>
+        <li><b>Zona incierta</b>: los rasgos no alcanzan para decidir; conviene revisar el caso a mano.</li>
+      </ul>
+      <h3>Limitaciones</h3>
+      <ul>
+        <li>Solo siete atributos y muchos datos faltantes: el modelo acierta cerca de 7 de cada 10 veces.</li>
+        <li>Los datos vienen de una wiki colaborativa; los personajes populares están mejor documentados.</li>
+        <li>El modelo muestra asociaciones del catálogo, no causas.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>Datos: FiveThirtyEight (2014), <i>comic-characters</i>, CC BY 4.0 · Prototipo académico ACIF104 · <a href="https://github.com/eduardojaqueb-glitch/acif104_s9_equipo1">Código en GitHub</a></footer>
+<script src="app.js"></script>
+</body>
+</html>

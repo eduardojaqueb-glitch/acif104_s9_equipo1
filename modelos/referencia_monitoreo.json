@@ -1,0 +1,4 @@
+{
+  "_nota": "Proporción de personajes de prueba (n = 1719) con probabilidad calibrada >= 0,32 (umbral F1): zonas 'Héroe probable' (564) + 'Zona incierta' (688) = 1252. Ver docs/tablas/t20e_zonas_auditoria.csv.",
+  "prop_buenos_predicha_prueba": 0.7283
+}

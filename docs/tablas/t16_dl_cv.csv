@@ -1,0 +1,4 @@
+Familia,Modelo,Hiperparámetros,Exactitud media,Exactitud DE,Precisión media,Precisión DE,Recall media,Recall DE,F1 media,F1 DE,ROC-AUC media,ROC-AUC DE,Tiempo por pliegue (s),Épocas modelo final (mediana)
+DL,A. MLP denso,"15489 parámetros; drop=0.1, lr=0.0003, lote=128",0.6817,0.0144,0.6962,0.0174,0.633,0.0302,0.6627,0.0188,0.7406,0.0135,9.8,29
+DL,B. Red con embeddings,"4554 parámetros; drop=0.1, lr=0.001, lote=128",0.6766,0.0158,0.6959,0.0188,0.6154,0.0321,0.6527,0.021,0.7368,0.0154,10.94,24
+DL,C. ResNet tabular,"36545 parámetros; drop=0.3, lr=0.0003, lote=128",0.6821,0.012,0.698,0.0175,0.6319,0.0435,0.6622,0.0221,0.7417,0.0135,12.6,24

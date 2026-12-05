@@ -1,0 +1,22 @@
+# Servicio systemd: ejecuta la API Flask con Gunicorn como usuario sin privilegios.
+[Unit]
+Description=ACIF104 - API de auditoria de alineacion DC (Gunicorn)
+After=network.target
+
+[Service]
+User=acif104
+Group=acif104
+WorkingDirectory=/opt/acif104_s9_equipo1/backend
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/acif104_s9_equipo1/.venv/bin/gunicorn -c gunicorn.conf.py app:app
+Restart=on-failure
+RestartSec=3
+# Endurecimiento basico
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/acif104_s9_equipo1/backend/datos_uso
+
+[Install]
+WantedBy=multi-user.target

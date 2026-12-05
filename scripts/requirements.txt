@@ -1,0 +1,2 @@
+# Dependencias de los scripts de entrenamiento, validación y evaluación (mismas versiones que la API).
+-r ../backend/requirements.txt

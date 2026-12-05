@@ -1,0 +1,14 @@
+Variable,Descripción,Tipo,Valores únicos,Faltantes (n),Faltantes (%),Rol
+page_id,Identificador de la página wiki,Numérica (ID),6896,0,0.0,Identificador (excluida)
+name,Nombre del personaje,Categórica,6896,0,0.0,Identificador (excluida)
+urlslug,Ruta URL de la página,Categórica,6896,0,0.0,Identificador (excluida)
+ID,"Tipo de identidad (secreta, pública, desconocida)",Categórica,3,2013,29.19,Predictora candidata
+ALIGN,"Alineación (bueno, malo, neutral, reformado)",Categórica,4,601,8.72,Objetivo
+EYE,Color de ojos,Categórica,17,3628,52.61,Predictora candidata
+HAIR,Color de pelo,Categórica,17,2274,32.98,Predictora candidata
+SEX,Sexo del personaje,Categórica,4,125,1.81,Predictora candidata
+GSM,Minoría sexual o de género,Categórica,2,6832,99.07,Predictora candidata
+ALIVE,Vivo o fallecido,Categórica,2,3,0.04,Predictora candidata
+APPEARANCES,Número de apariciones en cómics,Numérica,282,355,5.15,Predictora candidata
+FIRST APPEARANCE,Mes y año de primera aparición (texto),Categórica,774,69,1.0,Redundante con YEAR (excluida)
+YEAR,Año de primera aparición,Numérica,79,69,1.0,Predictora candidata

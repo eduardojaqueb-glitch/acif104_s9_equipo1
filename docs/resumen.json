@@ -1,0 +1,1039 @@
+{
+  "entorno": {
+    "python": "3.13.18",
+    "sistema": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "procesador": "x86_64",
+    "nucleos_cpu": 2,
+    "gpu": "sin GPU (CPU)",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.6.1",
+    "imbalanced_learn": "0.14.2",
+    "tensorflow": "2.21.0",
+    "shap": "0.54.1",
+    "ram_gb": 13.6
+  },
+  "calidad": {
+    "filas": 6896,
+    "filas_duplicadas": 0,
+    "page_id_duplicados": 0,
+    "name_duplicados": 0,
+    "year_min": 1935.0,
+    "year_max": 2013.0,
+    "year_fuera_de_rango": 0,
+    "apariciones_min": 1.0,
+    "apariciones_max": 3093.0,
+    "apariciones_no_positivas": 0,
+    "apariciones_no_enteras": 0,
+    "year_vs_first_appearance_comparables": 6827,
+    "year_vs_first_appearance_inconsistentes": 0
+  },
+  "atipicos": [
+    {
+      "Variable": "APPEARANCES",
+      "Q1": 2.0,
+      "Q3": 15.0,
+      "RIC": 13.0,
+      "Límite inferior": -17.5,
+      "Límite superior": 34.5,
+      "Atípicos (n)": 819,
+      "Atípicos (%)": 12.52
+    },
+    {
+      "Variable": "YEAR",
+      "Q1": 1983.0,
+      "Q3": 2003.0,
+      "RIC": 20.0,
+      "Límite inferior": 1953.0,
+      "Límite superior": 2033.0,
+      "Atípicos (n)": 336,
+      "Atípicos (%)": 4.92
+    }
+  ],
+  "objetivo": {
+    "registros_binarios": 5727,
+    "excluidos": 1169,
+    "malos": 2895,
+    "buenos": 2832,
+    "ratio_desbalance": 1.022
+  },
+  "preprocesamiento": {
+    "categoricas": [
+      "ID",
+      "EYE",
+      "HAIR",
+      "SEX",
+      "ALIVE"
+    ],
+    "numericas": [
+      "APPEARANCES",
+      "YEAR"
+    ],
+    "excluidas_por_faltantes": [
+      "GSM"
+    ],
+    "n_features_onehot": 42,
+    "particion": [
+      {
+        "Conjunto": "Entrenamiento",
+        "Registros": 4008,
+        "Proporción (%)": 70.0,
+        "% buenos": 49.45,
+        "% malos": 50.55
+      },
+      {
+        "Conjunto": "Prueba",
+        "Registros": 1719,
+        "Proporción (%)": 30.0,
+        "% buenos": 49.45,
+        "% malos": 50.55
+      }
+    ],
+    "prop_minoritaria_train": 0.4945,
+    "clases_balanceadas": true
+  },
+  "no_supervisado": {
+    "pca_var_explicada_2cp": 0.3639,
+    "kmeans": [
+      {
+        "k": 2,
+        "Silueta": 0.434,
+        "ARI vs alineación": -0.0001
+      },
+      {
+        "k": 3,
+        "Silueta": 0.1979,
+        "ARI vs alineación": 0.0335
+      },
+      {
+        "k": 4,
+        "Silueta": 0.2487,
+        "ARI vs alineación": 0.0276
+      },
+      {
+        "k": 5,
+        "Silueta": 0.1622,
+        "ARI vs alineación": 0.0474
+      },
+      {
+        "k": 6,
+        "Silueta": 0.1535,
+        "ARI vs alineación": 0.0273
+      }
+    ]
+  },
+  "comparacion_cv": [
+    {
+      "Familia": "ML",
+      "Modelo": "Línea base (mayoritaria)",
+      "Exactitud media": 0.5055,
+      "Exactitud DE": 0.0005,
+      "Precisión media": 0.0,
+      "Precisión DE": 0.0,
+      "Recall media": 0.0,
+      "Recall DE": 0.0,
+      "F1 media": 0.0,
+      "F1 DE": 0.0,
+      "ROC-AUC media": NaN,
+      "ROC-AUC DE": NaN,
+      "Tiempo por pliegue (s)": 0.12
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Regresión logística",
+      "Exactitud media": 0.6659,
+      "Exactitud DE": 0.0122,
+      "Precisión media": 0.6722,
+      "Precisión DE": 0.0142,
+      "Recall media": 0.6339,
+      "Recall DE": 0.0287,
+      "F1 media": 0.6521,
+      "F1 DE": 0.017,
+      "ROC-AUC media": 0.7214,
+      "ROC-AUC DE": 0.0135,
+      "Tiempo por pliegue (s)": 0.25
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Árbol de decisión",
+      "Exactitud media": 0.6648,
+      "Exactitud DE": 0.0107,
+      "Precisión media": 0.6671,
+      "Precisión DE": 0.0145,
+      "Recall media": 0.645,
+      "Recall DE": 0.0404,
+      "F1 media": 0.655,
+      "F1 DE": 0.0192,
+      "ROC-AUC media": 0.7191,
+      "ROC-AUC DE": 0.014,
+      "Tiempo por pliegue (s)": 0.07
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Exactitud media": 0.6889,
+      "Exactitud DE": 0.0126,
+      "Precisión media": 0.6992,
+      "Precisión DE": 0.014,
+      "Recall media": 0.6512,
+      "Recall DE": 0.0278,
+      "F1 media": 0.674,
+      "F1 DE": 0.0172,
+      "ROC-AUC media": 0.7523,
+      "ROC-AUC DE": 0.0115,
+      "Tiempo por pliegue (s)": 1.34
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "SVM (RBF)",
+      "Exactitud media": 0.6864,
+      "Exactitud DE": 0.0122,
+      "Precisión media": 0.6993,
+      "Precisión DE": 0.0174,
+      "Recall media": 0.6431,
+      "Recall DE": 0.0303,
+      "F1 media": 0.6695,
+      "F1 DE": 0.0166,
+      "ROC-AUC media": 0.7416,
+      "ROC-AUC DE": 0.0123,
+      "Tiempo por pliegue (s)": 0.93
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Gradient boosting",
+      "Exactitud media": 0.6945,
+      "Exactitud DE": 0.0136,
+      "Precisión media": 0.7147,
+      "Precisión DE": 0.0172,
+      "Recall media": 0.6372,
+      "Recall DE": 0.0335,
+      "F1 media": 0.6732,
+      "F1 DE": 0.0197,
+      "ROC-AUC media": 0.7497,
+      "ROC-AUC DE": 0.0129,
+      "Tiempo por pliegue (s)": 0.34
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso",
+      "Exactitud media": 0.6817,
+      "Exactitud DE": 0.0144,
+      "Precisión media": 0.6962,
+      "Precisión DE": 0.0174,
+      "Recall media": 0.633,
+      "Recall DE": 0.0302,
+      "F1 media": 0.6627,
+      "F1 DE": 0.0188,
+      "ROC-AUC media": 0.7406,
+      "ROC-AUC DE": 0.0135,
+      "Tiempo por pliegue (s)": 9.8
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "B. Red con embeddings",
+      "Exactitud media": 0.6766,
+      "Exactitud DE": 0.0158,
+      "Precisión media": 0.6959,
+      "Precisión DE": 0.0188,
+      "Recall media": 0.6154,
+      "Recall DE": 0.0321,
+      "F1 media": 0.6527,
+      "F1 DE": 0.021,
+      "ROC-AUC media": 0.7368,
+      "ROC-AUC DE": 0.0154,
+      "Tiempo por pliegue (s)": 10.94
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "C. ResNet tabular",
+      "Exactitud media": 0.6821,
+      "Exactitud DE": 0.012,
+      "Precisión media": 0.698,
+      "Precisión DE": 0.0175,
+      "Recall media": 0.6319,
+      "Recall DE": 0.0435,
+      "F1 media": 0.6622,
+      "F1 DE": 0.0221,
+      "ROC-AUC media": 0.7417,
+      "ROC-AUC DE": 0.0135,
+      "Tiempo por pliegue (s)": 12.6
+    }
+  ],
+  "pruebas_pareadas": [
+    {
+      "Modelo": "Random forest",
+      "F1 media": 0.674,
+      "AUC media": 0.7523,
+      "Δ F1 vs líder": 0.0,
+      "p (F1)": 1.0,
+      "Δ AUC vs líder": 0.0,
+      "p (AUC)": 1.0,
+      "¿Distinto del líder? (F1, α=0,05)": "—"
+    },
+    {
+      "Modelo": "Gradient boosting",
+      "F1 media": 0.6732,
+      "AUC media": 0.7497,
+      "Δ F1 vs líder": 0.0009,
+      "p (F1)": 0.9171,
+      "Δ AUC vs líder": 0.0026,
+      "p (AUC)": 0.5635,
+      "¿Distinto del líder? (F1, α=0,05)": "No"
+    },
+    {
+      "Modelo": "SVM (RBF)",
+      "F1 media": 0.6695,
+      "AUC media": 0.7416,
+      "Δ F1 vs líder": 0.0045,
+      "p (F1)": 0.1864,
+      "Δ AUC vs líder": 0.0107,
+      "p (AUC)": 0.0003,
+      "¿Distinto del líder? (F1, α=0,05)": "No"
+    },
+    {
+      "Modelo": "A. MLP denso",
+      "F1 media": 0.6627,
+      "AUC media": 0.7406,
+      "Δ F1 vs líder": 0.0113,
+      "p (F1)": 0.136,
+      "Δ AUC vs líder": 0.0117,
+      "p (AUC)": 0.0126,
+      "¿Distinto del líder? (F1, α=0,05)": "No"
+    },
+    {
+      "Modelo": "C. ResNet tabular",
+      "F1 media": 0.6622,
+      "AUC media": 0.7417,
+      "Δ F1 vs líder": 0.0118,
+      "p (F1)": 0.2386,
+      "Δ AUC vs líder": 0.0106,
+      "p (AUC)": 0.0188,
+      "¿Distinto del líder? (F1, α=0,05)": "No"
+    },
+    {
+      "Modelo": "Árbol de decisión",
+      "F1 media": 0.655,
+      "AUC media": 0.7191,
+      "Δ F1 vs líder": 0.0191,
+      "p (F1)": 0.1773,
+      "Δ AUC vs líder": 0.0332,
+      "p (AUC)": 0.0,
+      "¿Distinto del líder? (F1, α=0,05)": "No"
+    },
+    {
+      "Modelo": "B. Red con embeddings",
+      "F1 media": 0.6527,
+      "AUC media": 0.7368,
+      "Δ F1 vs líder": 0.0214,
+      "p (F1)": 0.0131,
+      "Δ AUC vs líder": 0.0155,
+      "p (AUC)": 0.0012,
+      "¿Distinto del líder? (F1, α=0,05)": "Sí"
+    },
+    {
+      "Modelo": "Regresión logística",
+      "F1 media": 0.6521,
+      "AUC media": 0.7214,
+      "Δ F1 vs líder": 0.0219,
+      "p (F1)": 0.0022,
+      "Δ AUC vs líder": 0.0309,
+      "p (AUC)": 0.0,
+      "¿Distinto del líder? (F1, α=0,05)": "Sí"
+    }
+  ],
+  "seleccion": {
+    "lider_f1": "Random forest",
+    "empatados_f1": [
+      "Random forest",
+      "Gradient boosting",
+      "SVM (RBF)",
+      "A. MLP denso",
+      "C. ResNet tabular",
+      "Árbol de decisión"
+    ],
+    "empatados_auc": [
+      "Random forest",
+      "Gradient boosting"
+    ],
+    "ganador": "Random forest",
+    "regla": "empate en F1 y AUC: se prefiere modelo de árboles (costo y explicación exacta)",
+    "mejor_ml": "Random forest",
+    "mejor_dl": "A. MLP denso"
+  },
+  "mejor_ml": "Random forest",
+  "mejor_dl": "A. MLP denso",
+  "refinamiento_dl": {
+    "config": {
+      "dropout": 0.1,
+      "lr": 0.0003,
+      "batch": 128,
+      "ancho": 1
+    },
+    "epocas_final": 29,
+    "tabla": [
+      {
+        "Configuración": "drop=0.1, lr=0.0003, lote=128, ancho×1",
+        "Exactitud media": 0.6859,
+        "Exactitud DE": 0.013,
+        "Precisión media": 0.7014,
+        "Precisión DE": 0.0227,
+        "Recall media": 0.6377,
+        "Recall DE": 0.0336,
+        "F1 media": 0.6673,
+        "F1 DE": 0.0165,
+        "ROC-AUC media": 0.7396,
+        "ROC-AUC DE": 0.0126,
+        "Épocas (mediana)": 29,
+        "Parámetros": 15489
+      },
+      {
+        "Configuración": "drop=0.1, lr=0.0003, lote=64, ancho×1",
+        "Exactitud media": 0.6799,
+        "Exactitud DE": 0.0124,
+        "Precisión media": 0.6981,
+        "Precisión DE": 0.0296,
+        "Recall media": 0.6266,
+        "Recall DE": 0.0454,
+        "F1 media": 0.6589,
+        "F1 DE": 0.0183,
+        "ROC-AUC media": 0.7408,
+        "ROC-AUC DE": 0.013,
+        "Épocas (mediana)": 20,
+        "Parámetros": 15489
+      },
+      {
+        "Configuración": "drop=0.1, lr=0.0003, lote=128, ancho×2",
+        "Exactitud media": 0.6741,
+        "Exactitud DE": 0.0078,
+        "Precisión media": 0.6865,
+        "Precisión DE": 0.0257,
+        "Recall media": 0.6332,
+        "Recall DE": 0.0473,
+        "F1 media": 0.6572,
+        "F1 DE": 0.0154,
+        "ROC-AUC media": 0.7387,
+        "ROC-AUC DE": 0.012,
+        "Épocas (mediana)": 16,
+        "Parámetros": 51457
+      },
+      {
+        "Configuración": "drop=0.1, lr=0.0003, lote=64, ancho×2",
+        "Exactitud media": 0.6819,
+        "Exactitud DE": 0.0084,
+        "Precisión media": 0.7093,
+        "Precisión DE": 0.0242,
+        "Recall media": 0.608,
+        "Recall DE": 0.0413,
+        "F1 media": 0.6535,
+        "F1 DE": 0.0166,
+        "ROC-AUC media": 0.7398,
+        "ROC-AUC DE": 0.013,
+        "Épocas (mediana)": 15,
+        "Parámetros": 51457
+      }
+    ],
+    "f1_15": 0.6627,
+    "f1_de_15": 0.0188,
+    "auc_15": 0.7406,
+    "delta_vs_sin_refinar": 0.0,
+    "p": 1.0
+  },
+  "balanceo_resumen": [
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Estrategia": "Sin balanceo",
+      "Exactitud media": 0.6871,
+      "Exactitud DE": 0.0141,
+      "Precisión media": 0.699,
+      "Precisión DE": 0.0206,
+      "Recall media": 0.6468,
+      "Recall DE": 0.0367,
+      "F1 media": 0.6712,
+      "F1 DE": 0.0198,
+      "ROC-AUC media": 0.7515,
+      "ROC-AUC DE": 0.0107
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Estrategia": "Pesos de clase",
+      "Exactitud media": 0.6869,
+      "Exactitud DE": 0.0165,
+      "Precisión media": 0.6972,
+      "Precisión DE": 0.0262,
+      "Recall media": 0.6513,
+      "Recall DE": 0.0364,
+      "F1 media": 0.6726,
+      "F1 DE": 0.0192,
+      "ROC-AUC media": 0.7515,
+      "ROC-AUC DE": 0.0105
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Estrategia": "Sobremuestreo aleatorio",
+      "Exactitud media": 0.6841,
+      "Exactitud DE": 0.0144,
+      "Precisión media": 0.6921,
+      "Precisión DE": 0.02,
+      "Recall media": 0.6524,
+      "Recall DE": 0.0356,
+      "F1 media": 0.671,
+      "F1 DE": 0.0193,
+      "ROC-AUC media": 0.7526,
+      "ROC-AUC DE": 0.0106
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Estrategia": "Submuestreo aleatorio",
+      "Exactitud media": 0.6841,
+      "Exactitud DE": 0.0138,
+      "Precisión media": 0.6899,
+      "Precisión DE": 0.0193,
+      "Recall media": 0.6579,
+      "Recall DE": 0.0319,
+      "F1 media": 0.673,
+      "F1 DE": 0.0173,
+      "ROC-AUC media": 0.752,
+      "ROC-AUC DE": 0.0105
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Estrategia": "SMOTE-NC",
+      "Exactitud media": 0.6836,
+      "Exactitud DE": 0.0102,
+      "Precisión media": 0.6896,
+      "Precisión DE": 0.0201,
+      "Recall media": 0.6574,
+      "Recall DE": 0.0288,
+      "F1 media": 0.6725,
+      "F1 DE": 0.0113,
+      "ROC-AUC media": 0.7503,
+      "ROC-AUC DE": 0.0091
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso",
+      "Estrategia": "Sin balanceo",
+      "Exactitud media": 0.6859,
+      "Exactitud DE": 0.013,
+      "Precisión media": 0.7014,
+      "Precisión DE": 0.0227,
+      "Recall media": 0.6377,
+      "Recall DE": 0.0336,
+      "F1 media": 0.6673,
+      "F1 DE": 0.0165,
+      "ROC-AUC media": 0.7396,
+      "ROC-AUC DE": 0.0126
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso",
+      "Estrategia": "Pesos de clase",
+      "Exactitud media": 0.6861,
+      "Exactitud DE": 0.0093,
+      "Precisión media": 0.6995,
+      "Precisión DE": 0.0177,
+      "Recall media": 0.6423,
+      "Recall DE": 0.0341,
+      "F1 media": 0.669,
+      "F1 DE": 0.0155,
+      "ROC-AUC media": 0.74,
+      "ROC-AUC DE": 0.0128
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso",
+      "Estrategia": "Sobremuestreo aleatorio",
+      "Exactitud media": 0.6854,
+      "Exactitud DE": 0.012,
+      "Precisión media": 0.7005,
+      "Precisión DE": 0.0209,
+      "Recall media": 0.6372,
+      "Recall DE": 0.0257,
+      "F1 media": 0.6669,
+      "F1 DE": 0.0131,
+      "ROC-AUC media": 0.7437,
+      "ROC-AUC DE": 0.0099
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso",
+      "Estrategia": "Submuestreo aleatorio",
+      "Exactitud media": 0.6831,
+      "Exactitud DE": 0.0178,
+      "Precisión media": 0.6968,
+      "Precisión DE": 0.0221,
+      "Recall media": 0.6367,
+      "Recall DE": 0.0293,
+      "F1 media": 0.6651,
+      "F1 DE": 0.0208,
+      "ROC-AUC media": 0.743,
+      "ROC-AUC DE": 0.0116
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso",
+      "Estrategia": "SMOTE-NC",
+      "Exactitud media": 0.6734,
+      "Exactitud DE": 0.0169,
+      "Precisión media": 0.6886,
+      "Precisión DE": 0.0241,
+      "Recall media": 0.6216,
+      "Recall DE": 0.0271,
+      "F1 media": 0.653,
+      "F1 DE": 0.0175,
+      "ROC-AUC media": 0.7371,
+      "ROC-AUC DE": 0.0103
+    }
+  ],
+  "estrategia_final": {
+    "ML": "Sin balanceo",
+    "DL": "Sin balanceo"
+  },
+  "resultados_finales": [
+    {
+      "Familia": "ML",
+      "Modelo": "Random forest",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.674,
+      "F1 CV (DE)": 0.0172,
+      "F1 entrenamiento": 0.7874,
+      "Exactitud prueba": 0.6917,
+      "Precisión prueba": 0.71,
+      "Recall prueba": 0.6365,
+      "F1 prueba": 0.6712,
+      "ROC-AUC prueba": 0.7417,
+      "Brecha F1 (entren. − prueba)": 0.1162,
+      "VN": 648,
+      "FP": 221,
+      "FN": 309,
+      "VP": 541,
+      "Ranking (F1 CV)": 1.0,
+      "Resultado": "GANADOR"
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Gradient boosting",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.6732,
+      "F1 CV (DE)": 0.0197,
+      "F1 entrenamiento": 0.7104,
+      "Exactitud prueba": 0.6952,
+      "Precisión prueba": 0.7209,
+      "Recall prueba": 0.6259,
+      "F1 prueba": 0.67,
+      "ROC-AUC prueba": 0.7489,
+      "Brecha F1 (entren. − prueba)": 0.0404,
+      "VN": 663,
+      "FP": 206,
+      "FN": 318,
+      "VP": 532,
+      "Ranking (F1 CV)": 2.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "SVM (RBF)",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.6695,
+      "F1 CV (DE)": 0.0166,
+      "F1 entrenamiento": 0.7015,
+      "Exactitud prueba": 0.6859,
+      "Precisión prueba": 0.7013,
+      "Recall prueba": 0.6353,
+      "F1 prueba": 0.6667,
+      "ROC-AUC prueba": 0.7345,
+      "Brecha F1 (entren. − prueba)": 0.0348,
+      "VN": 639,
+      "FP": 230,
+      "FN": 310,
+      "VP": 540,
+      "Ranking (F1 CV)": 3.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "A. MLP denso (refinada)",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.6627,
+      "F1 CV (DE)": 0.0188,
+      "F1 entrenamiento": 0.6827,
+      "Exactitud prueba": 0.6928,
+      "Precisión prueba": 0.73,
+      "Recall prueba": 0.6012,
+      "F1 prueba": 0.6594,
+      "ROC-AUC prueba": 0.7389,
+      "Brecha F1 (entren. − prueba)": 0.0233,
+      "VN": 680,
+      "FP": 189,
+      "FN": 339,
+      "VP": 511,
+      "Ranking (F1 CV)": 4.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "C. ResNet tabular",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.6622,
+      "F1 CV (DE)": 0.0221,
+      "F1 entrenamiento": 0.6907,
+      "Exactitud prueba": 0.6894,
+      "Precisión prueba": 0.7194,
+      "Recall prueba": 0.6094,
+      "F1 prueba": 0.6599,
+      "ROC-AUC prueba": 0.7404,
+      "Brecha F1 (entren. − prueba)": 0.0309,
+      "VN": 667,
+      "FP": 202,
+      "FN": 332,
+      "VP": 518,
+      "Ranking (F1 CV)": 5.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Árbol de decisión",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.655,
+      "F1 CV (DE)": 0.0192,
+      "F1 entrenamiento": 0.6863,
+      "Exactitud prueba": 0.6678,
+      "Precisión prueba": 0.6598,
+      "Recall prueba": 0.6776,
+      "F1 prueba": 0.6686,
+      "ROC-AUC prueba": 0.7104,
+      "Brecha F1 (entren. − prueba)": 0.0177,
+      "VN": 572,
+      "FP": 297,
+      "FN": 274,
+      "VP": 576,
+      "Ranking (F1 CV)": 6.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "DL",
+      "Modelo": "B. Red con embeddings",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.6527,
+      "F1 CV (DE)": 0.021,
+      "F1 entrenamiento": 0.6698,
+      "Exactitud prueba": 0.6824,
+      "Precisión prueba": 0.7153,
+      "Recall prueba": 0.5941,
+      "F1 prueba": 0.6491,
+      "ROC-AUC prueba": 0.7373,
+      "Brecha F1 (entren. − prueba)": 0.0207,
+      "VN": 668,
+      "FP": 201,
+      "FN": 345,
+      "VP": 505,
+      "Ranking (F1 CV)": 7.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Regresión logística",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.6521,
+      "F1 CV (DE)": 0.017,
+      "F1 entrenamiento": 0.6632,
+      "Exactitud prueba": 0.6672,
+      "Precisión prueba": 0.6746,
+      "Recall prueba": 0.6318,
+      "F1 prueba": 0.6525,
+      "ROC-AUC prueba": 0.7151,
+      "Brecha F1 (entren. − prueba)": 0.0107,
+      "VN": 610,
+      "FP": 259,
+      "FN": 313,
+      "VP": 537,
+      "Ranking (F1 CV)": 8.0,
+      "Resultado": ""
+    },
+    {
+      "Familia": "ML",
+      "Modelo": "Línea base (mayoritaria)",
+      "Balanceo": "Sin balanceo",
+      "F1 CV (media)": 0.0,
+      "F1 CV (DE)": 0.0,
+      "F1 entrenamiento": 0.0,
+      "Exactitud prueba": 0.5055,
+      "Precisión prueba": 0.0,
+      "Recall prueba": 0.0,
+      "F1 prueba": 0.0,
+      "ROC-AUC prueba": NaN,
+      "Brecha F1 (entren. − prueba)": 0.0,
+      "VN": 869,
+      "FP": 0,
+      "FN": 850,
+      "VP": 0,
+      "Ranking (F1 CV)": NaN,
+      "Resultado": ""
+    }
+  ],
+  "ganador": "Random forest",
+  "mejor_en_prueba": "Random forest",
+  "calibracion": {
+    "elegida": "Platt (sigmoide)",
+    "umbral_f1": 0.32,
+    "t_alto": 0.59,
+    "t_bajo": 0.32,
+    "cv": [
+      {
+        "Calibración": "Sin calibrar",
+        "Brier media": 0.2028,
+        "Brier DE": 0.0036,
+        "ECE media": 0.0384,
+        "ECE DE": 0.0106
+      },
+      {
+        "Calibración": "Platt (sigmoide)",
+        "Brier media": 0.2022,
+        "Brier DE": 0.004,
+        "ECE media": 0.0333,
+        "ECE DE": 0.0043
+      },
+      {
+        "Calibración": "Isotónica",
+        "Brier media": 0.2029,
+        "Brier DE": 0.0045,
+        "ECE media": 0.0377,
+        "ECE DE": 0.0093
+      }
+    ],
+    "prueba": [
+      {
+        "Variante": "Sin calibrar, umbral 0,5",
+        "Exactitud": 0.6917,
+        "Precisión": 0.71,
+        "Recall": 0.6365,
+        "F1": 0.6712,
+        "ROC-AUC": 0.7417,
+        "Brier": 0.2065,
+        "ECE": 0.0329
+      },
+      {
+        "Variante": "Platt (sigmoide), umbral 0,5",
+        "Exactitud": 0.6911,
+        "Precisión": 0.7063,
+        "Recall": 0.6424,
+        "F1": 0.6728,
+        "ROC-AUC": 0.7417,
+        "Brier": 0.2058,
+        "ECE": 0.0241
+      },
+      {
+        "Variante": "Platt (sigmoide), umbral F1 = 0.32",
+        "Exactitud": 0.6265,
+        "Precisión": 0.5831,
+        "Recall": 0.8588,
+        "F1": 0.6946,
+        "ROC-AUC": 0.7417,
+        "Brier": 0.2058,
+        "ECE": 0.0241
+      }
+    ],
+    "zonas": [
+      {
+        "Zona": "Héroe probable",
+        "Personajes": 564,
+        "% del total": 32.81,
+        "% buenos reales": 75.0
+      },
+      {
+        "Zona": "Zona incierta",
+        "Personajes": 688,
+        "% del total": 40.02,
+        "% buenos reales": 44.62
+      },
+      {
+        "Zona": "Villano probable",
+        "Personajes": 467,
+        "% del total": 27.17,
+        "% buenos reales": 25.7
+      }
+    ]
+  },
+  "importancia": [
+    {
+      "Variable": "ID",
+      "Importancia media (ΔF1)": 0.0852,
+      "DE": 0.0099
+    },
+    {
+      "Variable": "APPEARANCES",
+      "Importancia media (ΔF1)": 0.0777,
+      "DE": 0.0086
+    },
+    {
+      "Variable": "SEX",
+      "Importancia media (ΔF1)": 0.0186,
+      "DE": 0.0065
+    },
+    {
+      "Variable": "HAIR",
+      "Importancia media (ΔF1)": 0.0184,
+      "DE": 0.0046
+    },
+    {
+      "Variable": "YEAR",
+      "Importancia media (ΔF1)": 0.0139,
+      "DE": 0.0062
+    },
+    {
+      "Variable": "ALIVE",
+      "Importancia media (ΔF1)": 0.0129,
+      "DE": 0.0034
+    },
+    {
+      "Variable": "EYE",
+      "Importancia media (ΔF1)": 0.0111,
+      "DE": 0.0044
+    }
+  ],
+  "shap_por_variable": [
+    {
+      "Variable": "ID",
+      "|SHAP| medio": 0.083
+    },
+    {
+      "Variable": "APPEARANCES",
+      "|SHAP| medio": 0.0802
+    },
+    {
+      "Variable": "SEX",
+      "|SHAP| medio": 0.0514
+    },
+    {
+      "Variable": "HAIR",
+      "|SHAP| medio": 0.0489
+    },
+    {
+      "Variable": "EYE",
+      "|SHAP| medio": 0.0417
+    },
+    {
+      "Variable": "YEAR",
+      "|SHAP| medio": 0.0192
+    },
+    {
+      "Variable": "ALIVE",
+      "|SHAP| medio": 0.0167
+    }
+  ],
+  "shap_casos": [
+    {
+      "Caso": "Héroe bien clasificado",
+      "ID": "Public Identity",
+      "EYE": "Blue Eyes",
+      "HAIR": "Blond Hair",
+      "SEX": "Male Characters",
+      "ALIVE": "Living Characters",
+      "APPEARANCES": "2.0",
+      "YEAR": "1989.0",
+      "Real": "Bueno",
+      "Predicho": "Bueno",
+      "Mayor aporte": "ID",
+      "Aporte (SHAP)": "0.1021"
+    },
+    {
+      "Caso": "Villano bien clasificado",
+      "ID": "Secret Identity",
+      "EYE": "nan",
+      "HAIR": "Brown Hair",
+      "SEX": "Male Characters",
+      "ALIVE": "Living Characters",
+      "APPEARANCES": "3.0",
+      "YEAR": "1968.0",
+      "Real": "Malo",
+      "Predicho": "Malo",
+      "Mayor aporte": "ID",
+      "Aporte (SHAP)": "-0.094"
+    },
+    {
+      "Caso": "Error: villano clasificado como héroe",
+      "ID": "Public Identity",
+      "EYE": "Brown Eyes",
+      "HAIR": "Black Hair",
+      "SEX": "Female Characters",
+      "ALIVE": "Living Characters",
+      "APPEARANCES": "13.0",
+      "YEAR": "1988.0",
+      "Real": "Malo",
+      "Predicho": "Bueno",
+      "Mayor aporte": "ID",
+      "Aporte (SHAP)": "0.118"
+    }
+  ],
+  "shap_muestra": {
+    "n": 500,
+    "unidad": "probabilidad",
+    "ojos_rojos": {
+      "Dataset completo": 208,
+      "Subconjunto modelado": 190,
+      "Entrenamiento (70 %)": 137,
+      "Prueba (30 %)": 53,
+      "Muestra SHAP": 15
+    },
+    "pct_buenos_ojos_rojos": 28.9
+  },
+  "opciones_formulario": {
+    "ID": [
+      "Identity Unknown",
+      "Public Identity",
+      "Secret Identity"
+    ],
+    "EYE": [
+      "Amber Eyes",
+      "Black Eyes",
+      "Blue Eyes",
+      "Brown Eyes",
+      "Gold Eyes",
+      "Green Eyes",
+      "Grey Eyes",
+      "Hazel Eyes",
+      "Orange Eyes",
+      "Photocellular Eyes",
+      "Pink Eyes",
+      "Purple Eyes",
+      "Red Eyes",
+      "Violet Eyes",
+      "White Eyes",
+      "Yellow Eyes"
+    ],
+    "HAIR": [
+      "Black Hair",
+      "Blond Hair",
+      "Blue Hair",
+      "Brown Hair",
+      "Gold Hair",
+      "Green Hair",
+      "Grey Hair",
+      "Orange Hair",
+      "Pink Hair",
+      "Platinum Blond Hair",
+      "Purple Hair",
+      "Red Hair",
+      "Reddish Brown Hair",
+      "Silver Hair",
+      "Strawberry Blond Hair",
+      "Violet Hair",
+      "White Hair"
+    ],
+    "SEX": [
+      "Female Characters",
+      "Genderless Characters",
+      "Male Characters",
+      "Transgender Characters"
+    ],
+    "ALIVE": [
+      "Deceased Characters",
+      "Living Characters"
+    ]
+  }
+}

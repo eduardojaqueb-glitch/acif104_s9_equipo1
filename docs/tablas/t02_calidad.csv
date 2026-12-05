@@ -1,0 +1,14 @@
+indicador,valor
+filas,6896.0
+filas_duplicadas,0.0
+page_id_duplicados,0.0
+name_duplicados,0.0
+year_min,1935.0
+year_max,2013.0
+year_fuera_de_rango,0.0
+apariciones_min,1.0
+apariciones_max,3093.0
+apariciones_no_positivas,0.0
+apariciones_no_enteras,0.0
+year_vs_first_appearance_comparables,6827.0
+year_vs_first_appearance_inconsistentes,0.0

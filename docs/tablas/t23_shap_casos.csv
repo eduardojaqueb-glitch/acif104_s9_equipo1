@@ -1,0 +1,4 @@
+Caso,ID,EYE,HAIR,SEX,ALIVE,APPEARANCES,YEAR,Real,Predicho,Mayor aporte,Aporte (SHAP)
+Héroe bien clasificado,Public Identity,Blue Eyes,Blond Hair,Male Characters,Living Characters,2.0,1989.0,Bueno,Bueno,ID,0.1021
+Villano bien clasificado,Secret Identity,,Brown Hair,Male Characters,Living Characters,3.0,1968.0,Malo,Malo,ID,-0.094
+Error: villano clasificado como héroe,Public Identity,Brown Eyes,Black Hair,Female Characters,Living Characters,13.0,1988.0,Malo,Bueno,ID,0.118

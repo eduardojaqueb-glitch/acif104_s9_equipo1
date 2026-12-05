@@ -1,0 +1,9 @@
+Modelo,F1 media,AUC media,Δ F1 vs líder,p (F1),Δ AUC vs líder,p (AUC),"¿Distinto del líder? (F1, α=0,05)"
+Random forest,0.674,0.7523,0.0,1.0,0.0,1.0,—
+Gradient boosting,0.6732,0.7497,0.0009,0.9171,0.0026,0.5635,No
+SVM (RBF),0.6695,0.7416,0.0045,0.1864,0.0107,0.0003,No
+A. MLP denso,0.6627,0.7406,0.0113,0.136,0.0117,0.0126,No
+C. ResNet tabular,0.6622,0.7417,0.0118,0.2386,0.0106,0.0188,No
+Árbol de decisión,0.655,0.7191,0.0191,0.1773,0.0332,0.0,No
+B. Red con embeddings,0.6527,0.7368,0.0214,0.0131,0.0155,0.0012,Sí
+Regresión logística,0.6521,0.7214,0.0219,0.0022,0.0309,0.0,Sí

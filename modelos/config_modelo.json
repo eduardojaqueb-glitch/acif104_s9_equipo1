@@ -1,0 +1,12 @@
+{
+  "_nota": "Configuración elegida por notebooks/acif104_s9_equipo1.ipynb (docs/resumen.json): hiperparámetros ajustados en la primera repetición; balanceo final 'Sin balanceo' (ninguna técnica mejoró F1 en más de 1 DE).",
+  "modelo_app": "Random forest",
+  "estrategia_balanceo": "Sin balanceo",
+  "hiperparametros_ml": {
+    "Regresión logística": {"C": 10, "max_iter": 2000},
+    "Árbol de decisión": {"max_depth": 5, "min_samples_leaf": 5},
+    "Random forest": {"n_estimators": 300, "max_depth": 10, "min_samples_leaf": 1, "n_jobs": -1},
+    "SVM (RBF)": {"C": 1, "gamma": "scale"},
+    "Gradient boosting": {"learning_rate": 0.1, "max_depth": 3, "max_iter": 200, "l2_regularization": 1.0}
+  }
+}

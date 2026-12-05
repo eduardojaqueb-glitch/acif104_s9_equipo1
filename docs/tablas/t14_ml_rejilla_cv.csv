@@ -1,0 +1,31 @@
+Modelo,Hiperparámetros,Exactitud media,Exactitud DE,Precisión media,Precisión DE,Recall media,Recall DE,F1 media,F1 DE,ROC-AUC media,ROC-AUC DE
+Línea base (mayoritaria),{},0.5055,0.0005,0.0,0.0,0.0,0.0,0.0,0.0,,
+Regresión logística,{'C': 0.01},0.6599,0.0128,0.671,0.0186,0.615,0.0437,0.6408,0.0225,0.7187,0.0141
+Regresión logística,{'C': 0.1},0.6637,0.0176,0.6721,0.0215,0.6261,0.0406,0.6476,0.0246,0.7216,0.014
+Regresión logística,{'C': 1},0.6649,0.0141,0.6725,0.0188,0.6302,0.0363,0.65,0.0202,0.722,0.015
+Regresión logística,{'C': 10},0.6659,0.0149,0.6736,0.0198,0.6312,0.0356,0.6511,0.0203,0.7211,0.0157
+Árbol de decisión,"{'max_depth': 3, 'min_samples_leaf': 5}",0.6375,0.0189,0.68,0.0399,0.5131,0.0536,0.5823,0.0283,0.6879,0.011
+Árbol de decisión,"{'max_depth': 3, 'min_samples_leaf': 20}",0.6375,0.0189,0.68,0.0399,0.5131,0.0536,0.5823,0.0283,0.6883,0.0111
+Árbol de decisión,"{'max_depth': 5, 'min_samples_leaf': 5}",0.6664,0.0101,0.6594,0.0109,0.6735,0.0204,0.6662,0.0122,0.7186,0.0156
+Árbol de decisión,"{'max_depth': 5, 'min_samples_leaf': 20}",0.6692,0.0102,0.6712,0.0122,0.6503,0.0468,0.6597,0.0218,0.7177,0.0145
+Árbol de decisión,"{'max_depth': 8, 'min_samples_leaf': 5}",0.6664,0.0156,0.686,0.0167,0.5999,0.0235,0.64,0.0193,0.7146,0.0133
+Árbol de decisión,"{'max_depth': 8, 'min_samples_leaf': 20}",0.6539,0.0138,0.6635,0.0231,0.612,0.0203,0.6362,0.0103,0.7104,0.0127
+Árbol de decisión,"{'max_depth': 12, 'min_samples_leaf': 5}",0.647,0.0256,0.6568,0.0241,0.5984,0.0527,0.6255,0.0367,0.691,0.0212
+Árbol de decisión,"{'max_depth': 12, 'min_samples_leaf': 20}",0.6509,0.0119,0.6561,0.0176,0.6196,0.0142,0.6371,0.0089,0.707,0.0106
+Random forest,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 300}",0.6682,0.0094,0.664,0.0104,0.667,0.038,0.6649,0.0176,0.732,0.0094
+Random forest,"{'max_depth': None, 'min_samples_leaf': 5, 'n_estimators': 300}",0.6806,0.015,0.6899,0.0203,0.6448,0.0308,0.6661,0.0183,0.7472,0.0128
+Random forest,"{'max_depth': 10, 'min_samples_leaf': 1, 'n_estimators': 300}",0.6871,0.0141,0.699,0.0206,0.6468,0.0367,0.6712,0.0198,0.7515,0.0107
+Random forest,"{'max_depth': 10, 'min_samples_leaf': 5, 'n_estimators': 300}",0.6781,0.0122,0.6889,0.0141,0.6377,0.0435,0.6615,0.0232,0.7457,0.0128
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 1, 'n_estimators': 300}",0.6719,0.0091,0.6684,0.0112,0.669,0.0358,0.6682,0.0166,0.738,0.0081
+Random forest,"{'max_depth': 20, 'min_samples_leaf': 5, 'n_estimators': 300}",0.6819,0.0158,0.691,0.021,0.6468,0.0319,0.6677,0.0194,0.7471,0.0129
+SVM (RBF),"{'C': 0.1, 'gamma': 'scale'}",0.6724,0.0134,0.6961,0.0163,0.5994,0.0295,0.6438,0.0198,0.73,0.0132
+SVM (RBF),"{'C': 1, 'gamma': 'scale'}",0.6861,0.0142,0.6996,0.0241,0.6428,0.0353,0.6692,0.018,0.7406,0.0092
+SVM (RBF),"{'C': 10, 'gamma': 'scale'}",0.6632,0.0063,0.6759,0.0245,0.6176,0.0386,0.6442,0.011,0.7217,0.0043
+Gradient boosting,"{'l2_regularization': 0.0, 'learning_rate': 0.03, 'max_depth': 3}",0.6859,0.014,0.7057,0.0162,0.6266,0.0419,0.6631,0.0242,0.7432,0.0149
+Gradient boosting,"{'l2_regularization': 0.0, 'learning_rate': 0.03, 'max_depth': 6}",0.6966,0.0065,0.7151,0.0161,0.6443,0.0358,0.6771,0.0153,0.7557,0.0142
+Gradient boosting,"{'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 3}",0.6926,0.0103,0.7121,0.0249,0.6382,0.0336,0.6722,0.0135,0.7466,0.0143
+Gradient boosting,"{'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 6}",0.6871,0.0218,0.7029,0.0291,0.6393,0.0456,0.6685,0.0267,0.7492,0.0168
+Gradient boosting,"{'l2_regularization': 1.0, 'learning_rate': 0.03, 'max_depth': 3}",0.6846,0.0127,0.7028,0.0141,0.6286,0.0403,0.6629,0.0229,0.7426,0.0157
+Gradient boosting,"{'l2_regularization': 1.0, 'learning_rate': 0.03, 'max_depth': 6}",0.6986,0.0098,0.7176,0.0221,0.6463,0.0299,0.6794,0.0119,0.7545,0.0133
+Gradient boosting,"{'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3}",0.7006,0.0114,0.7213,0.0215,0.6453,0.0399,0.6802,0.019,0.7488,0.0138
+Gradient boosting,"{'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 6}",0.6864,0.0131,0.702,0.0148,0.6367,0.0434,0.667,0.0228,0.7465,0.0171
