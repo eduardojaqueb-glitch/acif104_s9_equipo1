@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Héroe o villano? · Auditoría de estereotipos en personajes de DC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <header class="barra">
   <div class="marca">
-    <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#2f7fd8" stroke-width="3"></circle><path d="M17 2 A15 15 0 0 1 17 32 Z" fill="#e8892c"></path></svg>
+    <svg class="logo" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9dff"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f05a28"/></linearGradient></defs><path d="M20 2 L35 8 V19 C35 28 28 35 20 38 Z" fill="url(#lg2)"/><path d="M20 2 L5 8 V19 C5 28 12 35 20 38 Z" fill="url(#lg1)"/><path d="M14 17 l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div><strong>¿Héroe o villano?</strong><span>Auditoría de estereotipos con aprendizaje automático</span></div>
   </div>
   <nav role="tablist" aria-label="Secciones">
@@ -26,24 +29,38 @@
     <div class="portada">
       <div class="portada-texto">
         <p class="etiqueta">Proyecto ACIF104 · Universidad Andrés Bello</p>
-        <h1>¿Se puede adivinar si un personaje es héroe o villano solo por sus rasgos?</h1>
-        <p class="lead">Esta herramienta usa un modelo entrenado con 5.727 personajes de DC Comics para estimar la probabilidad de que un personaje sea <b class="t-heroe">héroe</b> o <b class="t-villano">villano</b> a partir de rasgos como su identidad, sexo, color de ojos o número de apariciones. Lo importante no es la predicción en sí, sino <b>qué rasgos la empujan</b>: así se puede revisar si un catálogo de personajes repite estereotipos.</p>
-        <button class="btn" type="button" data-ir="predictor">Probar un personaje</button>
+        <h1>¿Se puede adivinar si un personaje es <span class="g-heroe">héroe</span> o <span class="g-villano">villano</span> solo por sus rasgos?</h1>
+        <p class="lead">Un modelo entrenado con 5.727 personajes de DC Comics estima la probabilidad de que un personaje sea héroe o villano a partir de su identidad, sexo, color de ojos y pelo, apariciones y año de debut. Lo que importa no es la predicción, sino <b>qué rasgos la empujan</b>: así se revisa si un catálogo repite estereotipos.</p>
+        <div class="acciones">
+          <button class="btn btn-grande" type="button" data-ir="predictor">Probar un personaje <span aria-hidden="true">→</span></button>
+          <button class="btn-fantasma" type="button" data-ir="modelo">Cómo funciona</button>
+        </div>
       </div>
-      <div class="portada-tarjetas">
-        <div class="tarjeta"><span class="num">1</span><h3>Describe un personaje</h3><p>Elige sus atributos. Si no conoces alguno, déjalo como «No informado».</p></div>
-        <div class="tarjeta"><span class="num">2</span><h3>Mira la probabilidad</h3><p>La probabilidad está calibrada: un 70 % significa que unos 7 de cada 10 personajes así son héroes.</p></div>
-        <div class="tarjeta"><span class="num">3</span><h3>Entiende el porqué</h3><p>Las barras SHAP muestran qué rasgo empujó hacia héroe y cuál hacia villano.</p></div>
+      <div class="emblema" aria-hidden="true">
+        <div class="lado lado-heroe"><svg viewBox="0 0 48 48"><path d="M24 4 L40 10 V23 C40 33 33 40 24 44 C15 40 8 33 8 23 V10 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 24 l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Héroe</b></div>
+        <div class="vs">VS</div>
+        <div class="lado lado-villano"><svg viewBox="0 0 48 48"><path d="M27 4 L11 27 H23 L20 44 L37 19 H25 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg><b>Villano</b></div>
       </div>
     </div>
-    <div class="aviso"><b>Para interpretar con cuidado:</b> el modelo aprende asociaciones del catálogo (y de cómo está documentada la wiki), no causas. Un rasgo que empuja hacia «villano» indica un patrón del catálogo, no una regla de la narrativa.</div>
+    <div class="cifras">
+      <div><b>5.727</b><span>personajes buenos y malos</span></div>
+      <div><b>8</b><span>modelos comparados (5 ML + 3 DL)</span></div>
+      <div><b>0,74</b><span>AUC en datos no vistos</span></div>
+      <div><b>SHAP</b><span>explicación de cada predicción</span></div>
+    </div>
+    <div class="portada-tarjetas">
+      <div class="tarjeta"><span class="num">1</span><h3>Describe un personaje</h3><p>Elige sus atributos. Si no conoces alguno, déjalo como «No informado».</p></div>
+      <div class="tarjeta"><span class="num">2</span><h3>Mira la probabilidad</h3><p>Está calibrada: un 70 % significa que unos 7 de cada 10 personajes así son héroes.</p></div>
+      <div class="tarjeta"><span class="num">3</span><h3>Entiende el porqué</h3><p>Las barras SHAP muestran qué rasgo empujó hacia héroe y cuál hacia villano.</p></div>
+    </div>
+    <div class="aviso"><span class="aviso-ico" aria-hidden="true">!</span><div><b>Para interpretar con cuidado:</b> el modelo aprende asociaciones del catálogo (y de cómo está documentada la wiki), no causas. Un rasgo que empuja hacia «villano» indica un patrón del catálogo, no una regla de la narrativa.</div></div>
   </section>
 
   <!-- PREDICTOR -->
   <section id="predictor" class="vista oculto">
     <div class="fila">
       <form id="form" class="panel form" novalidate>
-        <h2>Describe al personaje</h2>
+        <h2>Describe al personaje</h2><p class="suave">Elige un ejemplo o completa los rasgos que conozcas.</p>
         <div class="ejemplos" role="group" aria-label="Ejemplos">
           <span>Ejemplos:</span>
           <button type="button" class="chip" data-ejemplo="heroe">Perfil típico de héroe</button>
@@ -60,11 +77,12 @@
       </form>
       <div class="res" aria-live="polite">
         <div id="vacio" class="panel vacio">
+          <div class="vacio-ico" aria-hidden="true">?</div>
           <h2>Aquí aparecerá la predicción</h2>
           <p class="suave">Completa el formulario o elige un ejemplo.</p>
         </div>
         <div id="resultado" class="oculto columna">
-          <div class="panel resumen">
+          <div class="panel resumen" id="tarjeta-resumen">
             <div class="dona" id="dona"><div><b id="pct">–</b><span>prob. héroe</span></div></div>
             <div class="flex1">
               <span id="zona" class="zona">–</span>

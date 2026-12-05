@@ -15,8 +15,11 @@ const EJEMPLOS = {
   villano:{ID:"Secret Identity", SEX:"Male Characters", ALIVE:"Living Characters", EYE:"Red Eyes", HAIR:"", APPEARANCES:3, YEAR:2005},
   rompe:  {ID:"Public Identity", SEX:"Female Characters", ALIVE:"Living Characters", EYE:"Brown Eyes", HAIR:"Black Hair", APPEARANCES:13, YEAR:1988}
 };
+const FRASES = {"Strawberry Blond":"rubio rojizo","Platinum Blond":"rubio platinado","Reddish Brown":"castaño rojizo","Light Brown":"café claro"};
 const t = v => {
   if (TRAD[v]) return TRAD[v];
+  const f = v.replace(/ (Eyes|Hair)$/, "");
+  if (FRASES[f]) return FRASES[f].charAt(0).toUpperCase() + FRASES[f].slice(1);
   if (v === "Bald") return "Calvo";
   const base = v.replace(/ (Eyes|Hair)$/, "");
   const s = base.split(" ").map(w => COLORES[w] || w.toLowerCase()).join(" ");
@@ -74,12 +77,15 @@ document.getElementById("form").addEventListener("submit", async ev => {
   document.getElementById("vacio").classList.add("oculto");
   document.getElementById("resultado").classList.remove("oculto");
   const p = d.prob_heroe, heroe = d.clase === "Héroe";
-  document.getElementById("dona").style.background = `conic-gradient(var(--heroe) 0 ${p*100}%, var(--villano) ${p*100}% 100%)`;
+  document.getElementById("dona").style.background = `conic-gradient(#4f9dff 0 ${p*100}%, #ff7a3d ${p*100}% 100%)`;
+  const tr = document.getElementById("tarjeta-resumen");
+  tr.classList.remove("es-heroe", "es-villano"); void tr.offsetWidth;
+  tr.classList.add(d.zona.startsWith("Héroe") ? "es-heroe" : d.zona.startsWith("Villano") ? "es-villano" : "es-incierta");
   document.getElementById("pct").textContent = pct(p);
   const z = document.getElementById("zona");
   z.textContent = d.zona; z.className = "zona " + (d.zona.startsWith("Héroe") ? "heroe" : d.zona.startsWith("Villano") ? "villano" : "incierta");
   const v = document.getElementById("veredicto");
-  v.textContent = heroe ? "Probable héroe" : "Probable villano"; v.style.color = heroe ? "#1d5fa8" : "#9a4c0c";
+  v.textContent = heroe ? "Probable héroe" : "Probable villano"; v.style.color = heroe ? "#9cc9ff" : "#ffb98a";
   document.getElementById("detalle").textContent =
     `Umbral de decisión ${dec(d.umbral, 2)} · ${d.zona === "Zona incierta" ? "los rasgos no alcanzan para decidir con confianza" : "zona de alta confianza"} · ${dec(d.latencia_ms, 0)} ms`;
   document.getElementById("metodo").textContent = d.metodo_explicacion;
@@ -91,7 +97,7 @@ document.getElementById("form").addEventListener("submit", async ev => {
   document.getElementById("barras").innerHTML = ex.map(x => {
     const w = Math.abs(x.aporte) / max * 50, pos = x.aporte >= 0;
     return `<div class="barra-var"><span>${ETIQ[x.variable]}</span>
-      <div class="pista" role="img" aria-label="aporte ${dec(x.aporte, 3)}"><span style="${pos ? "left:50%" : `left:${50-w}%`};width:${w}%;background:${pos ? "var(--heroe)" : "var(--villano)"}"></span></div>
+      <div class="pista" role="img" aria-label="aporte ${dec(x.aporte, 3)}"><span style="${pos ? "left:50%" : `left:${50-w}%`};width:${w}%;background:${pos ? "linear-gradient(90deg,#4f9dff,#2563eb)" : "linear-gradient(90deg,#ea580c,#ffb347)"}"></span></div>
       <span class="suave">${x.aporte > 0 ? "+" : ""}${dec(x.aporte, 3)}</span></div>`;
   }).join("");
 });
@@ -108,8 +114,8 @@ function barrasSVG(datos, color){
   const W = 520, H = 180, TOP = 24, max = Math.max(...datos.map(d => d.v), 1), paso = W / datos.length, bw = Math.min(paso * 0.7, 90);
   return `<svg viewBox="0 0 ${W} ${H + TOP + 30}" role="img" aria-label="gráfico de barras">` + datos.map((d, i) => {
     const h = d.v / max * H, x = i * paso + (paso - bw) / 2, y = TOP + H - h;
-    return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h, 1)}" rx="4" fill="${d.c || color}"></rect>
-      <text x="${x + bw/2}" y="${y - 6}" text-anchor="middle" font-size="12" fill="#1c2533">${d.v}</text>
+    return `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h, 1)}" rx="8" fill="${d.c || color}"></rect>
+      <text x="${x + bw/2}" y="${y - 6}" text-anchor="middle" font-size="13" font-weight="700" fill="#141b2d">${d.v}</text>
       <text x="${x + bw/2}" y="${TOP + H + 18}" text-anchor="middle" font-size="11" fill="#5b6678">${d.e}</text>`;
   }).join("") + `<line x1="0" x2="${W}" y1="${TOP + H}" y2="${TOP + H}" stroke="#dde3ec"></line></svg>`;
 }
@@ -124,8 +130,8 @@ async function cargarMonitoreo(){
            ["Exactitud en uso", d.exactitud_en_uso == null ? "—" : pct(d.exactitud_en_uso)], ["Exactitud en prueba", pct(d.metricas_prueba.Exactitud)]);
   }
   document.getElementById("kpis").innerHTML = k.map(([a, b]) => `<div class="kpi">${a}<b>${b}</b></div>`).join("");
-  document.getElementById("grafico-dias").innerHTML = barrasSVG((d.por_dia || []).map(x => ({e: x.dia.slice(5), v: x.n})), "#2f7fd8");
-  const zc = {"Héroe probable":"#2f7fd8", "Zona incierta":"#9aa6bb", "Villano probable":"#d9731f"};
+  document.getElementById("grafico-dias").innerHTML = barrasSVG((d.por_dia || []).map(x => ({e: x.dia.slice(5), v: x.n})), "#4f9dff");
+  const zc = {"Héroe probable":"#2563eb", "Zona incierta":"#a3adc2", "Villano probable":"#ea580c"};
   document.getElementById("grafico-zonas").innerHTML = barrasSVG(Object.entries(d.zonas || {}).map(([e, v]) => ({e, v, c: zc[e]})));
   document.getElementById("deriva").innerHTML = (d.deriva_faltantes || []).map(x =>
     `<tr><td>${ETIQ[x.variable] || x.variable}</td><td>${dec(x.faltantes_ref_pct)} %</td><td>${dec(x.faltantes_uso_pct)} %</td></tr>`).join("");
